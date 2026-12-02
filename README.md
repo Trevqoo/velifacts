@@ -16,6 +16,7 @@
 
 <p>
   <a href="https://velifacts.netlify.app"><img src="https://img.shields.io/badge/Live_App-velifacts.netlify.app-0F172A?style=for-the-badge&logo=netlify&logoColor=00C7B7" alt="Live Production App" /></a>
+  <a href="https://github.com/Trevqoo/velifacts/actions/workflows/ci.yml"><img src="https://github.com/Trevqoo/velifacts/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="https://trevqoo.com/en/projects/velifacts/"><img src="https://img.shields.io/badge/Case_Study-TREVQOO_Studio-2563EB?style=for-the-badge" alt="TREVQOO Case Study" /></a>
   <img src="https://img.shields.io/badge/Benchmark_F1-97.14%25-16A34A?style=for-the-badge" alt="Benchmark F1 97.14%" />
   <img src="https://img.shields.io/badge/Languages-EN%20|%20FR%20|%20DE-7C3AED?style=for-the-badge" alt="EN FR DE" />
