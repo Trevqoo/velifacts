@@ -19,6 +19,7 @@
   <a href="https://trevqoo.com/en/projects/velifacts/"><img src="https://img.shields.io/badge/Case_Study-TREVQOO_Studio-2563EB?style=for-the-badge" alt="TREVQOO Case Study" /></a>
   <img src="https://img.shields.io/badge/Benchmark_F1-97.14%25-16A34A?style=for-the-badge" alt="Benchmark F1 97.14%" />
   <img src="https://img.shields.io/badge/Languages-EN%20|%20FR%20|%20DE-7C3AED?style=for-the-badge" alt="EN FR DE" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0EA5E9?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 <p>
