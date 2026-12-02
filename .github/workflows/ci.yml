@@ -25,7 +25,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build shared workspace & typecheck
+      - name: Build @aua/shared workspace
+        run: npm run build:shared
+
+      - name: Run TypeScript typecheck
         run: npm run typecheck
 
       - name: Run ESLint
