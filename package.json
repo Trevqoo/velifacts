@@ -1,0 +1,39 @@
+{
+  "name": "ai-universal-auditor-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Universal Auditor — Autonomous Multi-Agent Cloud SaaS Platform for Software Auditing, Security, Beta Feature Testing, and Release Readiness",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace @aua/shared run build",
+    "build:api": "npm --workspace @aua/api run build",
+    "build:web": "npm --workspace @aua/web run build",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "dev:api": "npm --workspace @aua/api run dev",
+    "dev:worker": "npm --workspace @aua/api run dev:worker",
+    "dev:web": "npm --workspace @aua/web run dev",
+    "typecheck": "npm --workspace @aua/shared run typecheck && npm --workspace @aua/api run typecheck && npm --workspace @aua/web run typecheck",
+    "lint": "eslint \"packages/*/src/**/*.ts\" \"apps/api/src/**/*.ts\" \"apps/web/src/**/*.{ts,tsx}\"",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:benchmark": "tsx tests/benchmark/run-evaluation.ts",
+    "test:e2e": "playwright test -c playwright.config.ts",
+    "cli": "tsx apps/api/src/cli/aua-cli.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@playwright/test": "1.58.0",
+    "@types/node": "^22.13.4",
+    "eslint": "^9.19.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0",
+    "vitest": "^3.0.6"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

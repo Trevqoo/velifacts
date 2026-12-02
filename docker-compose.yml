@@ -1,0 +1,88 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: aua
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aua_change_me_in_prod}
+      POSTGRES_DB: ai_universal_auditor
+    ports:
+      - "5432:5432"
+    volumes:
+      - aua_pg_data:/var/lib/postgresql/data
+      - ./db/schema.postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aua -d ai_universal_auditor"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      API_PORT: 4400
+      WEB_BASE_URL: ${WEB_BASE_URL:-http://localhost:4300}
+      API_BASE_URL: ${API_BASE_URL:-http://localhost:4400}
+      DATABASE_URL: postgresql://aua:${POSTGRES_PASSWORD:-aua_change_me_in_prod}@postgres:5432/ai_universal_auditor
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required in production}
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY:?VAULT_MASTER_KEY (64 hex chars) is required in production}
+      EMBEDDED_WORKER: "false"
+      ALLOW_LOCALHOST_TARGETS: "false"
+      STORAGE_DIR: /app/storage
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_MAX_COST_PER_AUDIT_USD: ${AI_MAX_COST_PER_AUDIT_USD:-0.15}
+    ports:
+      - "4400:4400"
+    volumes:
+      - aua_artifacts:/app/storage
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    command: ["node", "apps/api/dist/worker-entry.js"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api:
+        condition: service_started
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://aua:${POSTGRES_PASSWORD:-aua_change_me_in_prod}@postgres:5432/ai_universal_auditor
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required in production}
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY:?VAULT_MASTER_KEY (64 hex chars) is required in production}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+      ALLOW_LOCALHOST_TARGETS: "false"
+      STORAGE_DIR: /app/storage
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_MAX_COST_PER_AUDIT_USD: ${AI_MAX_COST_PER_AUDIT_USD:-0.15}
+    volumes:
+      - aua_artifacts:/app/storage
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4400}
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      NODE_ENV: production
+      PORT: 4300
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4400}
+    ports:
+      - "4300:4300"
+
+volumes:
+  aua_pg_data:
+  aua_artifacts:

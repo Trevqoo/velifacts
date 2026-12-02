@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --border-subtle: rgba(24, 24, 27, 0.08);
+}
+
+.dark {
+  --bg-canvas: #05070d;
+  --bg-surface: #0a0e17;
+  --bg-elevated: #111827;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Architectural subtle ambient lighting (Linear / Vercel style) */
+.aua-grid-bg {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(59, 130, 246, 0.12), transparent 70%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
+.dark .aua-grid-bg {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 80% 20%, rgba(37, 99, 235, 0.07), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+.aua-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: 0 2px 16px -4px rgba(9, 9, 11, 0.04);
+  transition:
+    border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .aua-card {
+  box-shadow:
+    0 12px 36px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.aua-card:hover {
+  border-color: rgba(59, 130, 246, 0.32);
+  box-shadow: 0 16px 40px -12px rgba(37, 99, 235, 0.12);
+}
+
+/* Scroll-triggered spring reveal choreography */
+.aua-reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition:
+    opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.aua-reveal.aua-reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.aua-delay-1 {
+  transition-delay: 90ms;
+}
+
+.aua-delay-2 {
+  transition-delay: 180ms;
+}
+
+.aua-delay-3 {
+  transition-delay: 270ms;
+}
+
+/* Cursor-tracking radial spotlight card */
+.aua-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aua-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+    rgba(56, 189, 248, 0.08),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.aua-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.aua-spotlight-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.14);
+}
+
+.dark .aua-spotlight-card:hover {
+  box-shadow:
+    0 24px 54px -14px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Infinite smooth marquee ticker */
+@keyframes aua-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.aua-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: aua-marquee 38s linear infinite;
+}
+
+.aua-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle viewport scanline animation */
+@keyframes aua-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(380%);
+    opacity: 0;
+  }
+}
+
+.aua-scanline {
+  animation: aua-scan 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Auto-cycling tab progress fill */
+@keyframes aua-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.aua-tab-progress {
+  transform-origin: left center;
+  animation: aua-progress-fill 6.5s linear forwards;
+}
+
+/* Stage entrance animation */
+@keyframes aua-stage-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aua-stage-panel {
+  animation: aua-stage-fade 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Suppress Netlify Drawer / Collaborative Feedback Widget / Badges / Footers */
+#netlify-drawer,
+[data-netlify-drawer],
+[id*="netlify-drawer"],
+iframe[src*="netlify.com/feedback"],
+iframe[src*="netlify.com"],
+.netlify-feedback-badge,
+.netlify-badge,
+[data-netlify-deploy-id],
+[class*="netlify-badge"],
+[id*="netlify-badge"],
+div[aria-label*="Netlify"],
+a[href*="netlify.com"][class*="badge"],
+[class*="netlify-identity"],
+#netlify-identity-widget {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Guarantee touch-friendly controls on mobile */
+button,
+a.aua-touch,
+select,
+input[type="checkbox"] {
+  touch-action: manipulation;
+}
